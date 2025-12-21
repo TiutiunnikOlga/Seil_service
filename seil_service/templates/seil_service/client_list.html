@@ -1,0 +1,23 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+        <h1>Мои получатели</h1>
+
+        <a href="{% url 'seil_service:create_client' %}" class="btn">➕ Добавить получателя</a>
+
+        {% if recipients %}
+            <ul>
+                {% for client in recipients %}
+                    <li>
+                        <strong>{{ client.name }}</strong> — {{ client.email }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>У вас пока нет получателей.</p>
+        {% endif %}
+    </div>
+
+{% endblock %}

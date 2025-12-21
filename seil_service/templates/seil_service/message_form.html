@@ -1,0 +1,38 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form method="post" action="{% url 'seil_service:create_message' %}">
+                <div class="py-5 text-center">
+                    <h1 class="h2">Создание письма</h1>
+                    <p class="lead">Заполните тему и текст сообщения</p>
+                </div>
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    {{ form.subject_of_letter.label_tag }}
+                    {{ form.subject_of_letter }}
+                    {% if form.subject_of_letter.errors %}
+                        <div class="alert alert-danger mt-2">{{ form.subject_of_letter.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.description.label_tag }}
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                        <div class="alert alert-danger mt-2">{{ form.description.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Создать письмо</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

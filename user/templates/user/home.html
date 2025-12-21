@@ -1,0 +1,20 @@
+{% extends 'includes/base.html' %}
+{% load extras %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+    <div class="row text-center">
+        <h1>Добро пожаловать!</h1>
+    {% if user.is_authenticated %}
+        <p>Привет, {{ user.get_full_name|default:user.email }}!</p>
+        <a href="{% url 'user:profile' user.pk %}">Мой профиль</a><br>
+        <a href="{% url 'seil_service:my_mailings' %}">Мои рассылки</a><br>
+        <a href="{% url 'user:logout_confirm' %}">Выход</a>
+    {% else %}
+        <p>Пожалуйста, <a href="{% url 'user:login' %}">войдите</a> или <a href="{% url 'user:register' %}">зарегистрируйтесь</a>.</p>
+    {% endif %}
+    </div>
+</div>
+
+{% endblock %}

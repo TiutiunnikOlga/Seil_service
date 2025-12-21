@@ -1,0 +1,56 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="user-detail">
+    <h2>Профиль пользователя: <strong>{{ user.username }}</strong></h2>
+
+    <div class="user-info">
+        <p><strong>Имя:</strong> {{ user.get_full_name|default:"Не указано" }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Дата регистрации:</strong> {{ user.date_joined|date:"d.m.Y H:i" }}</p>
+        <p><strong>Последний вход:</strong> {{ user.last_login|default:"Никогда"|date:"d.m.Y H:i" }}</p>
+
+        <p>
+            <strong>Статус:</strong>
+            {% if user.is_active %}
+                <span style="color: green;">Активен</span>
+            {% else %}
+                <span style="color: red;">Заблокирован</span>
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>Роль:</strong>
+            {% if user.is_manager %}
+                <span>Менеджер</span>
+            {% else %}
+                <span>Пользователь</span>
+            {% endif %}
+        </p>
+
+        <p><strong>Количество рассылок:</strong> {{ user.mailing_set.count }}</p>
+        <p><strong>Количество клиентов:</strong> {{ user.client_set.count }}</p>
+    </div>
+
+    {% if request.user.is_manager and request.user != user %}
+        <div class="actions" style="margin-top: 20px;">
+            {% if user.is_active %}
+                <form method="post" action="{% url 'block_user' user.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Вы уверены, что хотите заблокировать пользователя {{ user.username }}?')">
+                        Заблокировать пользователя
+                    </button>
+                </form>
+            {% else %}
+                <span style="color: #666; font-style: italic;">Пользователь уже заблокирован.</span>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <p style="margin-top: 20px;">
+        <a href="{% url 'user:user_list' %}">&larr; Вернуться к списку пользователей</a>
+    </p>
+</div>
+
+{% endblock %}

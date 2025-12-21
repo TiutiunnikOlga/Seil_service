@@ -1,0 +1,47 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+    <div class="row text-center mb-4">
+        <div class="col">
+            <h2>Мои рассылки</h2>
+        </div>
+    </div>
+
+    {% if mailings %}
+        <div class="row">
+            {% for mailing in mailings %}
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ mailing.message.subject }}</h5>
+                            <p class="card-text">
+                                <strong>Статус:</strong> {{ mailing.get_status_display }}<br>
+                                <strong>Периодичность:</strong> {{ mailing.get_frequency_display }}<br>
+                                <strong>Следующая отправка:</strong> {{ mailing.next_send_at|default:"—" }}
+                            </p>
+                            <a href="{% url 'seil_service:mailing_detail' mailing.pk %}" class="btn btn-sm btn-primary">Детали</a>
+                            <a href="{% url 'seil_service:mailing_update' mailing.pk %}" class="btn btn-sm btn-warning">Редактировать</a>
+                            <a href="{% url 'seil_service:mailing_delete' mailing.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="row">
+            <div class="col text-center">
+                <p>У вас пока нет рассылок. <a href="{% url 'seil_service:create_mail' %}">Создать первую</a></p>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="row mt-4">
+        <div class="col text-center">
+            <a href="{% url 'seil_service:create_mail' %}" class="btn btn-success">Создать рассылку</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

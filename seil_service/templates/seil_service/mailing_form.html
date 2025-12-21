@@ -1,0 +1,26 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+    <div class="row">
+        <div class="col">
+            <form method="post" action="{% url 'seil_service:create_mail' %}">
+                {% csrf_token %}
+
+                <div class="py-5 text-center">
+                    <h1 class="h2">Создание рассылки</h1>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit">Создать</button>
+                </form>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

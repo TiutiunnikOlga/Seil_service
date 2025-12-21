@@ -1,0 +1,20 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+
+<div class="row text-center d-flex align-items-center justify-content-center py-4 bg-body-tertiary">
+    {% if user.is_active %}
+    <div class="text-center">
+        <h2>Спасибо за Вашу регистрацию!</h2>
+    </div>
+    {% else %}
+    <div class="text-center">
+        <h2>Регистрация не прошла, попробуйте позже</h2>
+    </div>
+    {% endif %}
+</div>
+
+
+
+{% endblock %}

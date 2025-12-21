@@ -1,0 +1,24 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+  <div class="row">
+    <div class="col">
+        <form method="post" action="{% url 'user:register' %}">
+            <div class="py-5 text-center">
+                <h1 class="h2">Регистрация</h1>
+                <p class="lead"></p></div>
+                {% csrf_token %}
+                {{ form.as_p }}
+    </div>
+      </div>
+          <button type="submit" class="btn btn-primary">
+            Войти
+          </button>
+      </form>
+  </div>
+</div>
+
+
+{% endblock %}

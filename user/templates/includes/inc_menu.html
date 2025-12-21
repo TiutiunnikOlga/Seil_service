@@ -1,0 +1,32 @@
+<div class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom box-shadow">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+            <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+                <svg class="bi me-2" width="40" height="32" role="img" aria-label="Bootstrap">
+                    <use xlink:href="#bootstrap"></use>
+                </svg>
+            </a>
+            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+                <li><a href="{% url 'seil_service:home' %}" class="nav-link px-2 text-secondary">Главная</a></li>
+                <li><a href="{% url 'user:home' %}" class="nav-link px-2 text-secondary">Профиль</a></li>
+                <li><a href="{% url 'seil_service:my_mailings' %}" class="nav-link px-2 text-secondary">Мои рассылки</a></li>
+                <li><a href="{% url 'seil_service:create_message' %}" class="nav-link px-2 text-secondary">Создать сообщение</a></li>
+                <li><a href="{% url 'seil_service:my_clients' %}" class="nav-link px-2 text-secondary">Получатели</a></li>
+            </ul>
+
+            {% if user.is_authenticated %}
+                <div class="text-end">
+                    <form action="{% url 'user:logout_confirm' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="p-2 btn btn-outline-primary">Выход</button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="text-end">
+                    <a class="p-2 btn btn-outline-primary" href="{% url 'user:login' %}">Вход</a>
+                    <a class="p-2 btn btn-outline-primary" href="{% url 'user:register' %}">Регистрация</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

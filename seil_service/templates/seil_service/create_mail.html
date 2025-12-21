@@ -1,0 +1,43 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+    <div class="row">
+        <div class="col">
+            <form method="post" action="{% url 'seil_service:create_mail' %}">
+                <div class="py-5 text-center">
+                    <h1 class="h2">Создание рассылки</h1>
+                    <p class="lead"></p>
+                </div>
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    {{ form.message.label_tag }}
+                    {{ form.message }}
+                    {% if form.message.errors %}
+                        <div class="alert alert-danger">{{ form.message.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label>{{ form.recipients.label }}</label>
+                    <div>
+                        {% for checkbox in form.recipients %}
+                            <div class="form-check">
+                                {{ checkbox.tag }}
+                                <label class="form-check-label">{{ checkbox.choice_label }}</label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {% if form.recipients.errors %}
+                        <div class="alert alert-danger">{{ form.recipients.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
