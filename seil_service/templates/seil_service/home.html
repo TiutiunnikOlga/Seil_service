@@ -1,0 +1,58 @@
+{% extends 'includes/base.html' %}
+{% load extras %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+    <h1>Статистика рассылок</h1>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Всего рассылок</h3>
+            <div class="value">{{ total_mailings }}</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Активные</h3>
+            <div class="value">{{ active_mailings }}</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Всего клиентов</h3>
+            <div class="value">{{ total_clients }}</div>
+        </div>
+
+        <div class="stat-card highlight">
+            <h3>Всего отправлено</h3>
+            <div class="value">{{ total_sent }}</div>
+        </div>
+
+        <div class="stat-card success">
+            <h3>Успешно</h3>
+            <div class="value">{{ success_count }}</div>
+        </div>
+
+        <div class="stat-card danger">
+            <h3>Ошибок</h3>
+            <div class="value">{{ failed_count }}</div>
+        </div>
+    </div>
+
+    {% if total_sent > 0 %}
+        <p class="info">
+            Эффективность доставки:
+            <strong>{{ success_count|div:total_sent|multiply:100|floatformat:1 }}%</strong>
+        </p>
+    {% else %}
+        <p class="info">Пока не было отправлено ни одного письма.</p>
+    {% endif %}
+</div>
+
+    {% if total_sent > 0 %}
+        <p class="info">
+            Эффективность: <strong>{{ success_count|div:total_sent|floatformat:2 }}%</strong>
+        </p>
+    {% endif %}
+</div>
+
+{% endblock %}

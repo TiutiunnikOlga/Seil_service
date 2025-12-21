@@ -1,0 +1,16 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+    <div class="row text-center">
+
+        <form method="post">
+            {% csrf_token %}
+            <p>Вы уверены, что хотите выйти?</p>
+            <button type="submit" class="btn btn-primary">Выйти</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+    <div class="row text-center">
+        <div class="col">
+            <h1>Вы успешно вышли из аккаунта</h1>
+            <p>Вы можете <a href="{% url 'login' %}">войти</a> снова</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

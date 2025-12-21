@@ -1,0 +1,68 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container mt-4">
+    <h1>Детали рассылки:</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <p><strong>Время начала:</strong> {{ object.start_send|date:"d.m.Y H:i" }}</p>
+            <p><strong>Время окончания:</strong>
+                {% if object.end_time %}
+                {{ object.end_time|date:"d.m.Y H:i" }}
+                {% else %}
+                <span class="text-muted">Не ограничено</span>
+                {% endif %}
+            </p>
+            <p><strong>Статус:</strong>
+                {% if object.status == 'created' %}<span class="badge bg-secondary">Создана</span>{% endif %}
+                {% if object.status == 'running' %}<span class="badge bg-success">Запущена</span>{% endif %}
+                {% if object.status == 'completed' %}<span class="badge bg-info">Завершена</span>{% endif %}
+                {% if object.status == 'blocked' %}<span class="badge bg-danger">Остановлена</span>{% endif %}
+            </p>
+
+            <hr>
+
+            <h4>Сообщение</h4>
+            <p><strong>Тема:</strong> {{ object.message.subject_of_letter|default:"Без темы" }}</p>
+            <p><strong>Сообщение:</strong></p>
+            <div class="alert alert-light border">
+                {{ object.message.description|linebreaks|default:"Тело сообщения отсутствует." }}
+            </div>
+
+            <hr>
+
+            <h4>Клиенты</h4>
+            {% if object.recipients.exists %}
+            <h4>Получатели</h4>
+            <ul class="list-group">
+                {% for client in object.recipients.all %}
+                <li class="list-group-item">
+                    <strong>{{ client.full_name|default:"Без имени" }}</strong>
+                    ({{ client.email }}) — {{ client.comment|default:"Комментарий отсутствует" }}
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-muted">К рассылке не привязано ни одного клиента.</p>
+            {% endif %}
+
+            <hr>
+
+            <div class="d-flex gap-2 mt-3">
+                <a href="{% url 'seil_service:mailing_update' object.pk %}" class="btn btn-primary">Редактировать</a>
+                <a href="{% url 'seil_service:mailing_delete' object.pk %}" class="btn btn-outline-danger">Удалить</a>
+                <a href="{% url 'seil_service:my_mailings' %}" class="btn btn-secondary">Назад к списку</a>
+                <form method="post" action="{% url 'seil_service:send_mailing' mailing.id %}">
+                    {% csrf_token %}
+                    <button type="submit"
+                            class="btn btn-secondary">
+                        Вручную запустить рассылку
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

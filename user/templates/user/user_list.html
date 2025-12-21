@@ -1,0 +1,28 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<h2>{{ title }}</h2>
+
+<p><strong>Всего пользователей:</strong> {{ total_users }}</p>
+
+<ul>
+{% for u in users %}
+    <li>
+        {{ u.username }} ({{ u.email }}) —
+        {% if u.is_active %}
+            Активен
+            <form method="post" action="{% url 'user:block_user' u.pk %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" onclick="return confirm('Заблокировать {{ u.username }}?')">🚫 Заблокировать</button>
+            </form>
+        {% else %}
+            <span style="color: red;">Заблокирован</span>
+        {% endif %}
+    </li>
+{% empty %}
+    <li>Нет пользователей.</li>
+{% endfor %}
+</ul>
+
+{% endblock %}

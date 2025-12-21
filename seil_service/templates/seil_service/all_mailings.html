@@ -1,0 +1,69 @@
+{% extends 'includes/base.html' %}
+{% load my_tags %}
+{% block content %}
+
+<div class="container">
+        <h1>Список рассылок</h1>
+
+        {% if user.has_perm "seil_service.can_view_all_mailings" %}
+            <p><strong>Вы — модератор.</strong> Отображены все рассылки на платформе.</p>
+        {% else %}
+            <p>Отображены только ваши рассылки.</p>
+        {% endif %}
+
+        {% if mailings %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Тема письма</th>
+                        <th>Дата начала</th>
+                        <th>Статус</th>
+                        <th>Отправлено</th>
+                        <th>Действия</th>
+                        {% if user.has_perm "seil_service.can_view_all_mailings" %}
+                            <th>Владелец</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mailing in mailings %}
+                        <tr>
+                            <td>#{{ mailing.id }}</td>
+                            <td>{{ mailing.message.subject_of_letter }}</td>
+                            <td>{{ mailing.start_send|date:"d.m.Y H:i" }}</td>
+                            <td>
+                                {% if mailing.status == 'created' %}
+                                    <span class="status-created">Создана</span>
+                                {% elif mailing.status == 'started' %}
+                                    <span class="status-started">Запущена</span>
+                                {% elif mailing.status == 'completed' %}
+                                    <span class="status-completed">Завершена</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ mailing.total_sent }} (успех: {{ mailing.success_count }})</td>
+                            <td>
+                                <a href="{% url 'seil_service:mailing_detail' mailing.pk %}" class="btn">Детали</a>
+                            </td>
+                            {% if user.has_perm "seil_service.can_view_all_mailings" %}
+                                <td class="owner">
+                                    {% if mailing.owner %}
+                                        {{ mailing.owner.email }}
+                                    {% else %}
+                                        <em>не указан</em>
+                                    {% endif %}
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="no-mailings">Нет доступных рассылок.</p>
+        {% endif %}
+
+        <br>
+        <a href="{% url 'seil_service:create_mailing' %}" class="btn">Создать новую рассылку</a>
+    </div>
+
+{% endblock %}
